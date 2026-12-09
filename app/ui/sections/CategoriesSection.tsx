@@ -1,23 +1,26 @@
 import { getCategories } from "@/app/lib/api";
 import { Category } from "@/app/utils/types";
+// import Image from "next/image";
 import Link from "next/link";
 
-interface CategoriesProps {
+// interface CategoriesProps {
 
-}
+// }
 
 
-function CategoryItem({id, slug, title, image_src}: Category) {
+function CategoryItem({slug, title, image_src}: Category) {
     return (
         <Link href={`/tours/categories/${slug}`} className="flex flex-col gap-2 items-center">
             <div className="overflow-hidden flex items-center justify-center rounded-full size-20 md:size-40">
-                <img
-                    src={image_src ?? ''}
-                    className="w-full h-full object-cover"
-                    alt="Forest category"
-                    width={0}
-                    height={0}
-                />
+                {image_src && (
+                    <img
+                        src={`/storage/${image_src}`}
+                        className="w-full h-full object-cover"
+                        alt="Forest category"
+                        width={160}
+                        height={160}
+                    />
+                )}
             </div>
             <span className="text-white text-sm md:text-xl font-semibold">{title}</span>
         </Link>

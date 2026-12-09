@@ -1,18 +1,17 @@
 services:
-  app:
+  frontend:
     build:
       context: .
       dockerfile: ./Dockerfile.dev
     volumes:
       - .:/app
+      - ../backend/storage/app/public:/app/public/storage
     working_dir: /app
     extra_hosts:
       - 'host.docker.internal:host-gateway'
-    ports:
-      - 3000:3000
+    #ports:
+    #- 3000:3000
     networks:
-      - app-network
+      - kaktoos-tour-network
     stop_grace_period: 3s
-
-networks:
-  app-network:
+    # command: pnpm dev

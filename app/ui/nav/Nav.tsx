@@ -1,35 +1,83 @@
 'use client';
 
 import Link from "next/link";
-import Logo from "./Logo";
+// import Logo from "./Logo";
 import Image from "next/image";
-import HasSubMenu from "./HasSubMenu";
+import HasSubMenu, { SubMenuList } from "./HasSubMenu";
 import { useRef } from "react";
+import { useSettings } from "@/app/utils/providers/SettingsProvider";
 
 
-export default function({
-    className = ''
-}: {
-    className?: string
-}) {
+export default function Nav() {
+    const {header} = useSettings();
     const menuRef = useRef<HTMLUListElement>(null)
+
     return (
         <nav className={`h-20 px-3 py-2 w-full flex justify-between items-center gap-4`}>
             <Link href="/" className="h-full w-full flex justify-center md:w-fit md:justify-start text-3xl gap-2 items-center font-bold text-emerald-900">
-                {/* <Logo />
-                        */}
                 <Image
-                    src={`/images/logo/logo-green-400.webp`} // Default light mode image
-                    alt="Kaktoos Seir logo"
+                    src={'/storage/' + header.logo} // Default light mode image
+                    alt={header.logo_alt}
                     width={400}
                     height={400}
                     className="h-full w-auto"
                     priority
                 />
-                <span>کاکتوس سیر</span>
+                <span>{header.title}</span>
             </Link>
             <ul ref={menuRef} className="hidden top-0 right-0 h-full bg-white md:bg-transparent shadow-lg md:shadow-none rounded-lg p-4 z-[99] min-w-[80%] w-fit md:flex grow gap-4 md:h-full items-center justify-center text-xl font-semibold">
-                <HasSubMenu title="تور خارجی"/>
+                <HasSubMenu title="تور خارجی" menuItems={[
+                    {title: 'کشورها', name: 'countries', iconClass: 'fi fi-rs-flag text-emerald-800 bg-emerald-800/40' },
+                    {title: 'دسته بندی ها', name: 'categories', iconClass: 'fi fi-rs-category text-orange-600 bg-orange-600/40' },
+                    {title: 'همه تورهای خارجی', href: '/tours'}
+                ]}>
+                    <>
+                        <SubMenuList name='countries'>
+                            <li className="flex items-center">
+                                <Image className="rounded-md size-8" alt="" src={`/flags/1x1/de.svg`} height={40} width={40} />
+                                <Link href={`/tours?countries[]=DE`}>تور آلمان</Link>
+                            </li>
+                            <li className="flex items-center">
+                                <Image className="rounded-md size-8" alt="" src={`/flags/1x1/it.svg`} height={40} width={40} />
+                                <Link href={`/tours?countries[]=IT`}>تور ایتالیا</Link>
+                            </li>
+                            <li className="flex items-center">
+                                <Image className="rounded-md size-8" alt="" src={`/flags/1x1/fr.svg`} height={40} width={40} />
+                                <Link href={`/tours?countries[]=FR`}>تور فرانسه</Link>
+                            </li>
+                            <li className="flex items-center">
+                                <Image className="rounded-md size-8" alt="" src={`/flags/1x1/tr.svg`} height={40} width={40} />
+                                <Link href={`/tours?countries[]=TR`}>تور ترکیه</Link>
+                            </li>
+                            <li className="flex items-center">
+                                <Image className="rounded-md size-8" alt="" src={`/flags/1x1/th.svg`} height={40} width={40} />
+                                <Link href={`/tours?countries[]=TH`}>تور تایلند</Link>
+                            </li>
+                        </SubMenuList>
+                        <SubMenuList name='categories'>
+                            <li className="flex items-center">
+                                <Image className="rounded-full size-8" alt="" src={`/images/categories/forest.svg`} height={40} width={40} />
+                                <Link href={`/tours`}>جنگل و بافت طبیعی</Link>
+                            </li>
+                            <li className="flex items-center">
+                                <Image className="rounded-full size-8" alt="" src={`/images/categories/desert.svg`} height={40} width={40} />
+                                <Link href={`/tours`}>صحرایی</Link>
+                            </li>
+                            <li className="flex items-center">
+                                <Image className="rounded-full size-8" alt="" src={`/images/categories/mountain.svg`} height={40} width={40} />
+                                <Link href={`/tours`}>کوهستانی</Link>
+                            </li>
+                            <li className="flex items-center">
+                                <Image className="rounded-full size-8" alt="" src={`/images/categories/beach.svg`} height={40} width={40} />
+                                <Link href={`/tours`}>ساحلی</Link>
+                            </li>
+                            <li className="flex items-center">
+                                <Image className="rounded-full size-8" alt="" src={`/images/categories/city.svg`} height={40} width={40} />
+                                <Link href={`/tours`}>شهری</Link>
+                            </li>
+                        </SubMenuList>
+                    </>
+                </HasSubMenu>
                 <li>
                     <Link className="under" href="/">تور داخلی</Link>
                 </li>

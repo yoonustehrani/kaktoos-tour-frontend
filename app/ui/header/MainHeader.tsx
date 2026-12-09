@@ -3,12 +3,14 @@ import Link from "next/link";
 import SpecialOfferCard from "../cards/SpecialOfferCard";
 import Nav from "../nav/Nav";
 import NewTourSearchForm from "../forms/NewTourSearchForm/NewTourSearchForm";
+import { getSiteSettings } from "@/app/lib/settings";
 
-export default function MainHeader()
+export default async function MainHeader()
 {
+    const {mainpage} = await getSiteSettings();
     return (
         <header className="w-full px-2 md:px-8 py-2 bg-antiFlashWhite">
-            <Nav />
+            <Nav/>
             <section 
             
             style={{ 
@@ -20,9 +22,10 @@ export default function MainHeader()
                     <div className="w-fit">
                         <div className="flex items-center justify-center gap-3 md:gap-0 md:justify-between h-fit">
                             <Image className="h-14 md:h-28 w-auto" width={80} height={80} src={`/passport.svg`} alt=""/>
-                            <h1 className="text-4xl md:text-8xl text-center md:w-fit font-extrabold text-eerieBlack relative">کاکتوس&nbsp;<span aria-label="تور">تـــور</span></h1>
+                            {/* کاکتوس&nbsp;<span aria-label="تور">تـــور</span> */}
+                            <h1 className="text-4xl md:text-8xl text-center md:w-fit font-extrabold text-eerieBlack relative">{mainpage.title}</h1>
                         </div>
-                        <h2 className="text-2xl md:text-4xl mt-6 text-center w-fit md:break-keep md:text-nowrap">کاکتوس، مجری تخصصی تورهای داخلی و خارجی</h2>
+                        <h2 className="text-2xl md:text-4xl mt-6 text-center w-fit md:break-keep md:text-nowrap">{mainpage.subtitle}</h2>
                     </div>
                     {/* <p className="text-lg text-justify">با سال‌ها تجربه در صنعت گردشگری، بهترین و متنوع‌ترین تورها را به مقاصد محبوب داخلی و خارجی ارائه می‌دهیم. تورهای کاکتوس با برنامه‌ریزی حرفه‌ای، <em className="underlined">خدمات باکیفیت و قیمت‌های رقابتی</em> <span aria-label="Money bag">💰</span>، سفری به‌یادماندنی را برای شما رقم می‌زند.</p> */}
                     {/* <p className="text-lg font-semibold text-right flex items-center gap-2"><span className="inline-block w-5 h-5 rounded-full bg-black"></span> برای اطلاع از آخرین تورها و تخفیف‌های ویژه، از گزینه های زیر استفاده کنید:</p> */}

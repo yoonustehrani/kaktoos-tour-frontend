@@ -9,6 +9,7 @@ import StoriesSection from "./ui/sections/StoriesSection";
 import { Suspense } from "react";
 import CategoriesSection from "./ui/sections/CategoriesSection";
 import { SEARCH_TOUR_ROUTE_PROPS } from "./utils/types";
+import Footer from "./ui/footer/Footer";
 
 export default async function Page(props: SEARCH_TOUR_ROUTE_PROPS) {
     let items = await props.searchParams;
@@ -24,6 +25,7 @@ export default async function Page(props: SEARCH_TOUR_ROUTE_PROPS) {
                 <CategoriesSection />
             </Suspense>
             <ToursOnCalendarSection />
+            <Footer />
         </>
     )
 }

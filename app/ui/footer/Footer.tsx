@@ -1,7 +1,10 @@
+import { getSiteSettings } from "@/app/lib/settings";
 import Logo from "../nav/Logo";
+import Image from "next/image";
 
-export default function Footer()
+export default async function Footer()
 {
+    const {footer} = await getSiteSettings();
     return (
         <footer className="w-full">
             <div className="mx-auto max-w-screen-xl px-4 pb-6 pt-10 sm:px-6 lg:px-8 lg:pt-10">
@@ -9,8 +12,16 @@ export default function Footer()
                     <div>
                         <div className="flex justify-center sm:justify-start">
                             <div className="h-16 flex items-end gap-3">
-                                <Logo />
-                                <h3 className="text-3xl font-bold">کاکتوس سیر</h3>
+                                {/* <Logo /> */}
+                                <Image
+                                    src={'/storage/' + footer.logo} // Default light mode image
+                                    alt={footer.logo_alt}
+                                    width={400}
+                                    height={400}
+                                    className="h-full w-auto"
+                                    priority
+                                />
+                                <h3 className="text-3xl font-bold">{footer.title}</h3>
                             </div>
                             {/* <svg className="hidden h-8" viewBox="0 0 118 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <path
@@ -56,9 +67,7 @@ export default function Footer()
                             </svg> */}
                         </div>
 
-                        <p className="mt-6 max-w-md text-center leading-relaxed text-gray-500 sm:text-justify">
-                        شرکت ما، با سال‌ها تجربه و تخصص، برگزارکننده تورهای داخلی و خارجی از مبدا مشهد، همراه شما برای خلق خاطراتی به‌یادماندنی در هر سفر است.
-                        </p>
+                        <p className="mt-6 max-w-md text-center leading-relaxed text-gray-500 sm:text-justify">{footer.description}</p>
                         <ul className="mt-8 flex justify-center gap-6 sm:justify-start md:gap-8">
                             <li>
                                 <a
@@ -68,6 +77,7 @@ export default function Footer()
                                     className="text-gray-500 transition hover:text-pink-700/75"
                                 >
                                     <span className="sr-only">اینستاگرام</span>
+                                    {/* <i className="h-6 fi fi-rs-instagram"></i> */}
                                     <svg className="size-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                         <path
                                             fillRule="evenodd"
@@ -85,8 +95,8 @@ export default function Footer()
                     <div className="text-center sm:text-right w-full md:w-fit order-last">
                             <p className="text-lg font-medium">ارتباط با ما</p>
 
-                            <ul className="mt-3 md:mt-8 space-y-4 text-sm w-full flex flex-col justify-center items-center md:w-fit">
-                                <li>
+                            <ul className="mt-3 md:mt-8 space-y-4 text-sm w-full flex flex-col justify-center items-center md:items-start md:w-fit">
+                                {/* <li>
                                     <a
                                         className="w-fit flex items-center justify-center gap-3 ltr:sm:justify-start rtl:sm:justify-end"
                                         href="#"
@@ -108,7 +118,7 @@ export default function Footer()
 
                                         <span className="block text-gray-500">support&nbsp;[at]&nbsp;kaktoosseir.com</span>
                                     </a>
-                                </li>
+                                </li> */}
 
                                 <li>
                                     <a

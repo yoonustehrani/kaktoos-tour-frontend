@@ -14,20 +14,25 @@ export default function Tours({tours}: Props)
     return (
         <section className="rounded-lg p-4 w-full md:grow bg-white border border-black/10 shadow-sm">
             <div className="w-full grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+                {tours.length < 1 && (
+                    <p className="text-3xl font-bold">هیچ توری یافت نشد.</p>
+                )}
                 {tours.map(tour => {
                     let countries = [...new Set(tour.destinations.map(x => x.country_code))]
                     return (
                         <article key={tour.id} className={`bg-white border border-black/10 overflow-hidden rounded-md shadow-sm flex flex-col gap-4`}>
                             <div className="w-full relative">
                                 <div className="relative h-fit">
-                                    <Image className="w-full h-auto" width={300} height={300} alt="" src={`/images/tour-${tour.destinations[0].country_code.toLowerCase()}.jpg`}/>
+                                    {tour.cover_image?.file && (
+                                        <img className="w-full h-auto" width={300} height={300} alt="" src={tour.cover_image.file.url}/>
+                                    )}
                                     <TourCardButton>
                                         <ul className="flex flex-col gap-2 overflow-y-auto h-full">
                                             <li className="text-base font-bold flex items-center justify-center gap-2">
                                                 <p className="text-center">تاریخ های برگزاری</p>
                                                 <TourDatesCloseButton />
                                             </li>
-                                            {tour.dates.map(date => (
+                                            {tour.active_dates.map(date => (
                                                <li key={date.id} className="text-sm">
                                                     <Link href={getTourHref(tour) + `?date=${date.id}`} className="flex items-center gap-3 duration-300 bg-gray-400 hover:bg-buff px-2 py-1 rounded-md">
                                                         <span className="fi fi-rs-calendar text-2xl"></span>
@@ -47,7 +52,8 @@ export default function Tours({tours}: Props)
                                         <div className="h-8 z-50">
                                             {countries.map((c) => (
                                                 <span key={c} className="inline-block w-auto h-7 rounded-md opacity-90 overflow-hidden -mx-2">
-                                                    <Image className="h-full w-auto" width={45} height={45} alt="" src={`/flags/1x1/${c.toLowerCase()}.svg`}/>
+                                                    <Image className="size-24"  width={100} height={100} alt="" src={`/flags/1x1/${c.toLowerCase()}.svg`}/>
+                                                    {/* className="h-full w-auto" */}
                                                 </span>
                                             ))}
                                         </div>
@@ -71,7 +77,7 @@ export default function Tours({tours}: Props)
                                 <div className="flex justify-between items-center gap-4">
                                     <p className="text-nowrap text-gray-600">شروع قیمت‌</p>
                                     <p className="text-pretty text-left font-bold">{
-                                        farsiNumber(tour.dates.find(x => x.min_adult_price === tour.min_adult_price).min_adult_price_display)    
+                                        farsiNumber(tour.active_dates.find(x => x.min_adult_price === tour.min_adult_price)?.min_adult_price_display || 0)    
                                     }</p>
                                 </div>
                                 <div className="flex justify-center">

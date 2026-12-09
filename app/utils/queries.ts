@@ -1,5 +1,5 @@
 import axios from "axios";
-import { COUNTRY, DESTINATION, DESTINATIONS_GROUPPED, JOURNEY_COURSE, ORIGIN } from "./types";
+import { COUNTRY, DESTINATION, DESTINATIONS_GROUPPED, JOURNEY_COURSE, ORIGIN, Story } from "./types";
 
 const http = axios.create({
     baseURL: `${process.env.NEXT_PUBLIC_API_URL}/api`
@@ -20,3 +20,14 @@ export const getDestinations = async (term?: string):Promise<DESTINATIONS_GROUPP
         }
     }).then(r => r.data)
 )
+
+export async function getStories(params?: {[key: string]: unknown}) {
+    try {
+        const response = await http.get<Story[]>(`/stories`, {
+            params
+        })
+        return response.data
+    } catch (error) {
+        throw error;
+    }
+}

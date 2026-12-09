@@ -1,5 +1,5 @@
-import axios, { AxiosError } from "axios";
-import { Category, JOURNEY_COURSE, TOUR, TOUR_PAGE_RESULT, TOUR_SEARCH_API_RESPONSE } from "../utils/types";
+import axios from "axios";
+import { Category, COUNTRY, JOURNEY_COURSE, MERE_DESTINATION, TOUR, TOUR_PAGE_RESULT, TOUR_SEARCH_API_RESPONSE, WITH_TOURS_COUNT } from "../utils/types";
 
 class HttpApi {
     public client;
@@ -61,10 +61,23 @@ export async function getJourney(tourId: string, dateId: number) {
     }
 }
 
-export async function getCategories(params: {}) {
+export async function getCategories(params: {[key: string]: unknown}) {
     try {
         const response = await new HttpApi().client.get<Category[]>(`/categories`, {
             params
+        })
+        return response.data
+    } catch (error) {
+        throw error;
+    }
+}
+
+export async function getCountries() {
+    try {
+        const response = await new HttpApi().client.get<(WITH_TOURS_COUNT<COUNTRY> & {
+            locations: MERE_DESTINATION[]
+        })[]>('/countries', {
+
         })
         return response.data
     } catch (error) {

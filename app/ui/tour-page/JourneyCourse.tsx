@@ -45,10 +45,10 @@ export default async function JourneyCourse({tourId, dateId, destinations}: Jour
                                 <i className="w-8 h-8 flex items-center justify-center rounded-full bg-vanilla fi fi-rs-plane-alt"></i>
                             </div>
                             <div className="w-full h-fit pb-2 pt-6 px-3 lg:py-2 lg:px-6 bg-white border border-black/10 shadow-md rounded-lg grid grid-cols-3 place-content-center place-items-center gap-y-4 lg:flex lg:flex-row items-center justify-between">
-                                <div className="flex items-center gap-3 text-xs">
+                                <div className="flex items-center gap-3 text-xs w-24">
                                     <span><i className="text-xl fi fi-rs-tower-control"></i></span>
                                     <div>
-                                        <span className="font-bold">{course.departure.IATA_code}</span>
+                                        <span className="font-bold">{course.departure.code}</span>
                                         <br />
                                         <span>{course.departure.name_fa || course.departure.name}</span>
                                     </div>
@@ -56,16 +56,16 @@ export default async function JourneyCourse({tourId, dateId, destinations}: Jour
                                 <div className="px-6 text-2xl">
                                     <span className="h-8 fi fi-rs-arrow-left"></span>
                                 </div>
-                                <div className="flex items-center gap-3 text-xs">
+                                <div className="flex items-center gap-3 text-xs w-24">
                                     <span><i className="text-xl fi fi-rs-tower-control"></i></span>
                                     <div>
-                                        <span className="font-bold">{course.arrival.IATA_code}</span>
+                                        <span className="font-bold">{course.arrival.code}</span>
                                         <br />
                                         <span>{course.arrival.name_fa || course.arrival.name}</span>
                                     </div>
                                 </div>
                                 <div className="flex flex-col items-center text-xs gap-2 h-auto col-span-full pb-5 lg:p-0">
-                                    <img className="p-1 bg-antiFlashWhite/50 rounded-full" src={`${process.env.NEXT_PUBLIC_AH_SERVICE_URL}/${course.transportation_firm.logo}`} alt="airline logo" height={45} width={45}/>
+                                    <img className="p-1 bg-antiFlashWhite/50 rounded-full" src={`${process.env.NEXT_PUBLIC_API_URL}/storage/${course.transportation_firm.logo}`} alt="airline logo" height={45} width={45}/>
                                     <span>{course.transportation_firm.name_fa || course.transportation_firm.name}</span>
                                 </div>
                                 <div className="flex flex-col items-center gap-3">

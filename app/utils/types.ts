@@ -11,16 +11,18 @@ export type LOCATION = {
     country_code: string
 }
 
-export type ORIGIN = LOCATION & { tours_count: number }
+export type WITH_TOURS_COUNT<T> = T & {
+    tours_count: number
+}
+
+export type ORIGIN = WITH_TOURS_COUNT<LOCATION>
 
 export type DESTINATION = (LOCATION & {
     tours_count: number
     country: COUNTRY
 })
 
-export type MERE_DESTINATION = (LOCATION & {
-    tours_count: number
-})
+export type MERE_DESTINATION = WITH_TOURS_COUNT<LOCATION>
 
 export type DESTINATIONS_GROUPPED = {
     [key: string]: DESTINATION[]
@@ -82,7 +84,7 @@ export interface TOUR_RESULT extends TOUR {
     min_adult_price: number
     min_adult_price_max: number
     origin: LOCATION
-    dates: {
+    active_dates: {
         id: number
         tour_id: string
         start_date: string
@@ -169,7 +171,7 @@ export type AIRLINE = {
 }
 
 export type AIRPORT = {
-    IATA_code: string,
+    code: string,
     name: string
     name_fa: string|null
     country_code: string,
@@ -233,5 +235,15 @@ export type Category = {
     title: string;
     classification_id: number;
     image_src: string|null;
+    image_url: string|null;
     icon_class: string|null;
+}
+
+export type Story = {
+    id: number;
+    title: string;
+    image_src: string;
+    cover_image_src: string;
+    created_at: string;
+    tour: TOUR|null
 }

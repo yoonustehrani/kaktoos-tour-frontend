@@ -1,6 +1,5 @@
 import { getTour, getTourDetails } from "@/app/lib/api"
 import BreadCrumbs, { BreadCrumbItem } from "@/app/ui/nav/BreadCrumbs"
-import Nav from "@/app/ui/nav/Nav"
 import DatesNav from "@/app/ui/tour-page/DatesNav"
 import JourneyCourse from "@/app/ui/tour-page/JourneyCourse"
 import PricingListContainer from "@/app/ui/tour-page/PricingListContainer"
@@ -21,7 +20,7 @@ type PageProps = {
 
 export async function generateMetadata({ params }: PageProps) {
     const {id} = await params
-    const tour = await unstable_cache(() => getTour(id), ['tour', id], { revalidate: 5 * 60, tags: ['tour']})()
+    const tour = await unstable_cache(() => getTour(id), ['tour', id], { revalidate: 60, tags: ['tour']})()
     return {
       title: tour.title,
     }
@@ -31,8 +30,8 @@ export default async function Page({params, searchParams}: PageProps) {
     const {id, slug} = await params
     const href = `/tours/${id}/${slug}`;
     const queryDate = (await searchParams).date
-    const tour = await unstable_cache(() => getTourDetails(id), ['tour', id], { revalidate: false, tags: ['tour']})()
-    let links: BreadCrumbItem[] = [{href: '/tours', text: 'تور ها'}, {href: href, text: tour.title}];
+    const tour = await unstable_cache(() => getTourDetails(id), ['tour', id], { revalidate: 60, tags: ['tour']})()
+    const links: BreadCrumbItem[] = [{href: '/tours', text: 'تور ها'}, {href: href, text: tour.title}];
     const currentDate = queryDate ? tour.dates.find(x => x.id == Number(queryDate)) : tour.dates[0];
     const countries = [...new Set(tour.destinations.map(x => x.country_code))]
     if (! currentDate) {
@@ -45,9 +44,6 @@ export default async function Page({params, searchParams}: PageProps) {
 
     return (
         <>
-            <header className="w-full px-8 py-2 bg-antiFlashWhite">
-                <Nav />
-            </header>
             <main className="bg-white flex flex-wrap gap-x-8 gap-y-8 py-12 px-3 lg:px-8 w-full overflow-hidden">
                 <BreadCrumbs links={links}/>
                 <div className="flex items-center gap-3 w-full">
