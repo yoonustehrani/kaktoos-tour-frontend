@@ -6,6 +6,7 @@ import Image from "next/image"
 import { usePathname,  useSearchParams } from "next/navigation"
 import { useDebouncedCallback } from 'use-debounce';
 import { useRouter } from 'nextjs-toploader/app';
+import { CountryLabel } from "../../cards/location-labels";
 
 type Props = {
     items: (COUNTRY & TOURS_COUNT_OBJECT)[]
@@ -47,10 +48,7 @@ export default function CountryFilter({items}: Props)
                         className={`select-item ${isChecked(location.code) ? 'active' : ''}`}
                         onClick={handleSearch.bind(null, location.code)}
                     >
-                        <div className='flex item-center gap-3'>
-                            <Image className='rounded-full' width={30} height={30} alt='Country Flag' src={`/flags/1x1/${location.code.toLowerCase()}.svg`} />
-                            <span>{location.name_fa} - {location.name}</span>
-                        </div>
+                        <CountryLabel country={location}/>
                         <div className='flex items-center gap-4'>
                             <span className='inline-flex justify-center items-center h-6 w-fit px-3 rounded-full text-label text-xs'>{location.tours_count} تور</span>
                             <input type="checkbox" onChange={() => {}} checked={isChecked(location.code)}/>

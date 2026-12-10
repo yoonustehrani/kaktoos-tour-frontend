@@ -96,7 +96,9 @@ export interface TOUR_RESULT extends TOUR {
         name: string
         name_fa: string
         country_code: string
-    }[]
+    }[],
+    type: "I"|"O",
+    airlines: AIRLINE[]
 }
 
 export type TOUR_SEARCH_API_RESPONSE = {
@@ -162,12 +164,24 @@ export type PRINCING_GROUPPED = {
     [key: string]: PRICING[]
 }
 
+export type DBFile = {
+    directory: string;
+    filename: string;
+    thumbnail: string;
+}
+
+export type DBMedia = {
+    alt: string|null;
+    title: string|null;
+    file: DBFile
+}
+
 export type AIRLINE = {
     code: string,
     name: string,
     name_fa: string|null,
     icao: string|null,
-    logo: string|null
+    logo: DBMedia
 }
 
 export type AIRPORT = {
