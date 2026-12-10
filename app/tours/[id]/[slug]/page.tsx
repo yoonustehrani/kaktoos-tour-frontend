@@ -50,24 +50,33 @@ export default async function Page({params, searchParams}: PageProps) {
 
     return (
         <>
-            <main className="bg-white flex flex-wrap gap-x-8 gap-y-8 py-12 px-3 lg:px-8 w-full overflow-hidden">
-                <BreadCrumbs links={links}/>
-                <div className="flex items-center gap-3 w-full">
-                    <div className="flex items-center">
-                        {countries.map(c => (
-                            <span key={c}>
-                                <Image className="rounded-full -mx-2" src={`/flags/1x1/${c.toLowerCase()}.svg`} height={60} width={60} alt="Country Flag" />
-                            </span>
-                        ))}
+            <main className="bg-antiFlashWhite flex flex-wrap gap-x-8 gap-y-8 py-12 pt-4 px-0 w-full">
+                <section className="px-6 md:px-8">
+                    <BreadCrumbs links={links}/>
+                    <div className="flex items-center gap-3 px-6 w-full">
+                        <div className="flex items-center">
+                            {countries.map(c => (
+                                <span key={c}>
+                                    <Image className="rounded-full -mx-2" src={`/flags/1x1/${c.toLowerCase()}.svg`} height={60} width={60} alt="Country Flag" />
+                                </span>
+                            ))}
+                        </div>
+                        <h1 className="text-3xl font-bold">{tour.title} - {tour.number_of_nights} شب</h1>
                     </div>
-                    <h1 className="text-3xl font-bold">{tour.title} - {tour.number_of_nights} شب</h1>
-                </div>
-                <div className="w-full flex flex-col lg:flex-row gap-3">
-                    <aside className="overflow-hidden w-full lg:w-fit bg-white border border-black/10 shadow-md rounded-md p-3 h-fit">
+                </section>
+                <section className="
+                    bg-websiteGreen w-full shrink-0
+                    px-3
+                    md:px-12 flex flex-wrap justify-center
+                    gap-y-12 gap-4
+                    py-12
+                    rounded-[25px]
+                ">
+                    <aside className="overflow-hidden w-full lg:w-fit bg-antiFlashWhite border border-black/10 shadow-md rounded-md p-3 h-fit">
                         <DatesNav dates={tour.active_dates} currentDateId={currentDate.id}/>
                     </aside>
-                    <section className="grow">
-                        <h3 className="my-5 font-bold text-2xl flex flex-wrap items-center gap-3">
+                    <div className="grow">
+                        <h3 className="mb-5 font-bold text-2xl flex flex-wrap items-center gap-3 text-antiFlashWhite">
                             <span>💰</span>
                             <span>شروع قیمت این تاریخ</span>
                             <span>از {currentDate.min_adult_price_display}</span>
@@ -97,7 +106,7 @@ export default async function Page({params, searchParams}: PageProps) {
                                 )
                             })}
                         </div>
-                        {/* <section className="w-full p-3 mt-4">
+                        {/* <div className="w-full p-3 mt-4">
                             <h3 className="mb-5 font-bold text-2xl flex flex-wrap items-center gap-3">
                                 <span className="fi fi-rs-route"></span>
                                 <span>برنامه سفر</span>
@@ -105,9 +114,9 @@ export default async function Page({params, searchParams}: PageProps) {
                             <Suspense fallback={`loading ...`}>
                                 <JourneyCourse destinations={tour.destinations} tourId={tour.id} dateId={currentDate.id}/>
                             </Suspense>
-                        </section> */}
-                    </section>
-                </div>
+                        </div> */}
+                    </div>
+                </section>
             </main>
         </>
     )

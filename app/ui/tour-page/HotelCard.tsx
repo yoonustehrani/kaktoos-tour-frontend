@@ -69,13 +69,13 @@ const HotelCard: FunctionComponent<HotelCardProps> = ({hotel, destination}) => {
                 <h5 className="text-right text-base font-semibold flex gap-2 items-center justify-center max-w-32"><i className="fi fi-rs-hotel"></i> {hotel.name_fa || hotel.name}</h5>
                 <div className="w-full flex items-center justify-center relative pt-2 pb-3">
                     <hr className="w-full"/>
-                    <span className="absolute text-xs flex flex-row-reverse justify-center gap-1 bg-zinc-600 rounded-full py-1 px-2 w-fit">
+                    <span className="absolute text-xs flex flex-row-reverse justify-center gap-1 bg-websiteGreen text-antiFlashWhite rounded-full py-1 px-2 w-fit">
                         <HotelGrade grade={hotel.grade} />
                     </span>
                 </div>
                 <span className="flex gap-2 text-gray-500">
                     <i className="fi fi-rs-bed"></i>
-                    <span>{destination.pivot.number_of_nights} {`شب`}</span>
+                    <span>{destination.pivot.number_of_nights} {`شب اقامت`}</span>
                 </span>
                 <hr />
                 <span className="flex gap-2 text-gray-500">
