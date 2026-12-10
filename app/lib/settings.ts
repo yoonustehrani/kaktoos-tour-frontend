@@ -18,6 +18,10 @@ export interface SiteSettings {
 	mainpage: {
 		title: string;
 		subtitle: string;
+		specialoffer: {
+			title: string|null;
+			tour_id: string|null
+		}
 	}
 }
 
@@ -28,6 +32,8 @@ const FALLBACK_SETTINGS: SiteSettings = {
 		logo_alt: 'Kaktoos Seir logo'
 	},
 	footer: {
+		title: 'کاکتوس',
+		description: '',
 		logo: `/images/logo/logo-green-400.webp`,
 		logo_alt: 'Kaktoos Seir logo',
 		phone: 'نامشخص',
@@ -35,7 +41,11 @@ const FALLBACK_SETTINGS: SiteSettings = {
 	},
 	mainpage: {
 		title: 'عنوان',
-		subtitle: 'زیرعنوان'
+		subtitle: 'زیرعنوان',
+		specialoffer: {
+			title: 'پیشنهاد ویژه',
+			tour_id: null
+		}
 	}
 };
 

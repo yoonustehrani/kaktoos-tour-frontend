@@ -51,7 +51,7 @@ export default async function MainHeader()
                                 fill={true}
                                 className="h-96 "
                             /> */}
-                            <SpecialOfferCard />
+                            {mainpage.specialoffer.tour_id && (<SpecialOfferCard />)}
                         </div>
                     </div>
                 </div>
