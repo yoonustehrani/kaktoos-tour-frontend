@@ -8,14 +8,19 @@ import { DATE_ARRAY } from "../forms/Calendar/types";
 import MoveButtons from "../forms/Calendar/MoveButtons";
 
 export default function InterActiveCalendar({
-    afterSelect
+    afterSelect,
+    data,
+    handleMonthInit
 }: {
-    afterSelect: (date: string) => any
+    afterSelect: (date: string) => any,
+    data?: {[key: string]: number|string},
+    handleMonthInit?: (start_date:string,end_date:string) => void
 }) {
     const now = useMemo(() => getJMoment()(), []);
     const [year, setYear] = useState<number>(now.jYear())
     const [month, setMonth] = useState<number>(now.jMonth() + 1)
     const [selectedDate, setSelectedDate] = useState<DATE_ARRAY>()
+    
     // const [endDate, setEndDate] = useState<DATE_ARRAY>()
 
     useEffect(() => {
@@ -24,6 +29,16 @@ export default function InterActiveCalendar({
             afterSelect(getJMoment()(`${year}/${month}/${day}`, 'jYYYY/jM/jD').format('YYYY-MM-DD'))
         }
     }, [selectedDate])
+
+    useEffect(() => {
+        if (handleMonthInit) {
+            const start_date = isCurrentMonthCalendar
+                ? getJMoment()(new Date)
+                : getJMoment()(`${year}/${month}/1`, 'jYYYY/jM/jD');
+            const end_date = start_date.clone().endOf('jMonth')
+            handleMonthInit(start_date.format('YYYY-MM-DD'),end_date.format('YYYY-MM-DD'))
+        }
+    }, [month, year])
 
     const isEndDay = (day: number) => {
         // if (!endDate) return false
@@ -91,7 +106,7 @@ export default function InterActiveCalendar({
                         )}
                     </div> */}
 
-                    <div className="flex items-center justify-between mt-6 overflow-x-auto">
+                    <div className="flex items-center justify-between mt-6">
                         <table className="w-full">
                             <TableHead />
                             <tbody>
@@ -109,7 +124,8 @@ export default function InterActiveCalendar({
                                                 }}
                                                 day={day}
                                                 mode={"SINGLE"}
-                                                data={day === 28 ? farsiNumber(10) : undefined}
+                                                // data={}
+                                                data={data ? data[getJMoment()(`${year}/${month}/${day}`, 'jYYYY/jM/jD').format('YYYY-MM-DD')] : undefined}
                                             />
                                         ))}
                                     </tr>

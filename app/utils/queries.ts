@@ -21,6 +21,19 @@ export const getDestinations = async (term?: string):Promise<DESTINATIONS_GROUPP
     }).then(r => r.data)
 )
 
+export const getCalendarToursCount = async (start_date:string, end_date:string):Promise<{[key:string]: number|string}> => (
+    http.get('/calendar/tours-count', {
+        params: {
+            start_date,
+            end_date
+        }
+    }).then(r => r.data)
+)
+
+export const getDateTours = async(date:string) => (
+    http.get(`/calendar/${date}/tours`).then(r => r.data)
+)
+
 export async function getStories(params?: {[key: string]: unknown}) {
     try {
         const response = await http.get<Story[]>(`/stories`, {
