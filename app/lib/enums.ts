@@ -1,7 +1,7 @@
 export function PricingRoomType() {
     const cases = {
-        '1': 'یک تخته', // 'Single',
-        '2': 'دو تخته', // 'Double',
+        '1B': 'یک تخته', // 'Single',
+        '2B': 'دو تخته', // 'Double',
         '3': 'کودک با تخت', // 'ChildWithBed',
         '4': 'کودک بدون تخت', // 'ChildWithoutBed',
         '5': 'نوزاد', // 'Infant',

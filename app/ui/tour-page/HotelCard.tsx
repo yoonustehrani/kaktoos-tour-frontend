@@ -1,16 +1,62 @@
-import { Hotel, HotelPackagePivot, LOCATION } from "@/app/utils/types";
+import { Dest, Hotel, HotelPackagePivot, LOCATION } from "@/app/utils/types";
 import Image from "next/image";
 import { FunctionComponent } from "react";
 
 interface HotelCardProps {
-    hotel: (Hotel & HotelPackagePivot)
-    destination: (LOCATION & {
-        number_of_nights: number,
-        required_visa: boolean,
-        visa_preparation_days: number,
-        order: number
-        location_id: number
+    hotel: (Hotel & {
+        pivot: HotelPackagePivot
     })
+    destination: Dest
+}
+
+function RoomServiceLabel({service}: {service: string})
+{
+    const services = {
+        'BNB': 'فقط صبحانه',
+        'HFB': 'صبحانه و یک وعده دیگر',
+        'FBD': 'هر سه وعده',
+        'ALL': 'آل اینکلوسیو',
+        'UAL': 'یوآل',
+    }
+    if (Object.keys(services).includes(service)) {
+        const v = services[service]
+        return v;
+    }
+    return 'نامشخص';
+}
+
+function HotelGrade({grade}: {grade: string})
+{
+    const grades = {
+        '1S': 1,
+        '2S': 2,
+        '3S': 3,
+        '4S': 4,
+        '5S': 5,
+        'MO': 'متل',
+        'HA': 'هتل آپارتمان',
+        'TG': 'اقامتگاه سنتی',
+        'EL':'اقامتگاه بومگردی',
+        'CR': 'کشتی کروز'
+    };
+
+    if (Object.keys(grades).includes(grade)) {
+        const v = grades[grade]
+        if (typeof v === 'number') {
+            return (
+                <>
+                    {Array.from({length: v}).map((x, i) => (
+                        <i key={i} className="h-3 fi fi-rs-star text-yellow-400"></i>
+                    ))}
+                    {Array.from({length: 5 - v}).map((x, i) => (
+                        <i key={i} className="h-3 fi fi-rs-star text-gray-200"></i>
+                    ))}
+                </>
+            )
+        }
+        return v;
+    }
+    return 'نامشخص';
 }
  
 const HotelCard: FunctionComponent<HotelCardProps> = ({hotel, destination}) => {
@@ -24,17 +70,17 @@ const HotelCard: FunctionComponent<HotelCardProps> = ({hotel, destination}) => {
                 <div className="w-full flex items-center justify-center relative pt-2 pb-3">
                     <hr className="w-full"/>
                     <span className="absolute text-xs flex flex-row-reverse justify-center gap-1 bg-zinc-600 rounded-full py-1 px-2 w-fit">
-                        {Array.from({length: hotel.stars}).map((x, i) => (
-                            <i key={i} className="h-3 fi fi-rs-star text-yellow-400"></i>
-                        ))}
-                        {Array.from({length: 5 - hotel.stars}).map((x, i) => (
-                            <i key={i} className="h-3 fi fi-rs-star text-gray-200"></i>
-                        ))}
+                        <HotelGrade grade={hotel.grade} />
                     </span>
                 </div>
                 <span className="flex gap-2 text-gray-500">
                     <i className="fi fi-rs-bed"></i>
-                    <span>{destination.number_of_nights} {`شب`}</span>
+                    <span>{destination.pivot.number_of_nights} {`شب`}</span>
+                </span>
+                <hr />
+                <span className="flex gap-2 text-gray-500">
+                    <i className="fi fi-rs-room-service"></i>
+                    <span><RoomServiceLabel service={hotel.pivot.room_service_type}/></span>
                 </span>
                 <hr />
                 <span className="flex gap-2 text-gray-500">

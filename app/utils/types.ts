@@ -145,16 +145,20 @@ export type Hotel = {
     name: string,
     name_fa: string,
     featured_image_url: null|string,
-    stars: 0 | 1 | 2 | 3 | 4 | 5
+    grade: string
 }
 
 export type HotelPackagePivot = {
-    service: string,
-    room_style: string,
-    details: null|string
+    room_service_type: string;
+    number_of_nights: number;
+    order: number;
+    // service: string,
+    // room_style: string,
+    // details: null|string
 }
 
 export type PRICING = {
+    package_id: number
     price: number
     currency: string
     room_type: number
@@ -218,29 +222,23 @@ export type JOURNEY_COURSE = {
     departure: AIRPORT // TODO
 }
 
+export interface ACTIVE_DATE {
+    id: number
+    tour_id: string
+    start_date: string
+    end_date: string
+    min_adult_price: number
+    min_adult_price_display: string
+    pricings: PRICING[]
+}
+
 export interface TOUR_PAGE_RESULT extends TOUR {
     origin: LOCATION
-    dates: {
-        id: number
-        tour_id: string
-        start_date: string
-        end_date: string
-        min_adult_price: number
-        min_adult_price_display: string
-        pricing_lists: (PricingList & {
-            package: (TOUR_PACKAGE & {
-                hotels: (Hotel & HotelPackagePivot)[]
-            })
-            pricings: PRINCING_GROUPPED
-        })[]
-    }[]
-    destinations: (LOCATION & {
-        location_id: ID,
-        number_of_nights: number,
-        required_visa: boolean,
-        visa_preparation_days: number,
-        order: number
-    })[]
+    active_dates: ACTIVE_DATE[],
+    packages: (TOUR_PACKAGE & {
+        hotels: (Hotel & HotelPackagePivot)[]
+    })[],
+    destinations: Dest[]
 }
 
 export type Category = {
@@ -261,3 +259,13 @@ export type Story = {
     created_at: string;
     tour: TOUR|null
 }
+
+export type Dest = (LOCATION & {
+    pivot: {
+        number_of_nights: number,
+        required_visa: boolean,
+        visa_preparation_days: number,
+        // order: number
+        location_id: number
+    }
+})

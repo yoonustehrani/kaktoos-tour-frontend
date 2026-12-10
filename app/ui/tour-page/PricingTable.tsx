@@ -1,5 +1,3 @@
-'use client';
-
 import { CurrencyType, PricingRoomType } from "@/app/lib/enums"
 import { PRINCING_GROUPPED } from "@/app/utils/types"
 
@@ -7,10 +5,11 @@ interface Props {
     pricings: PRINCING_GROUPPED
 }
 
+const PricingRoomTypes = PricingRoomType().cases
+
 export default function PricingTable({
     pricings
 }: Props) {
-    const PricingRoomTypes = PricingRoomType().cases
     return (
         <table className="table-auto w-full text-center rounded-md overflow-hidden shadow-md">
             <thead className="text-xs font-semibold bg-zinc-400">

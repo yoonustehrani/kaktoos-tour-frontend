@@ -28,12 +28,12 @@ const PricingListContainer: FunctionComponent<PricingListProps> = ({pricingList,
             <div className="mb-4 flex flex-col items-center gap-4">
                 <h4 className="text-2xl font-bold flex items-center gap-2"><i className="h-7 fi fi-rs-box-circle-check"></i> پکیج {pricingList.package.title}</h4>
                 <div className="flex flex-wrap gap-4 py-3">
-                    {pricingList.package.hotels.map(hotel => (
+                    {package.hotels.map(hotel => (
                         <HotelCard key={hotel.id} hotel={hotel} destination={destinations.find(x => x.location_id === hotel.location_id) as Dest}/>
                     ))}
                 </div>
             </div>
-            <PricingTable pricings={pricingList.pricings}/>
+            <PricingTable pricings={pricings}/>
         </div>
     )
 }

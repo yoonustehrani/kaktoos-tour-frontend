@@ -1,9 +1,12 @@
 import { getTour, getTourDetails } from "@/app/lib/api"
 import BreadCrumbs, { BreadCrumbItem } from "@/app/ui/nav/BreadCrumbs"
 import DatesNav from "@/app/ui/tour-page/DatesNav"
+import HotelCard from "@/app/ui/tour-page/HotelCard"
 import JourneyCourse from "@/app/ui/tour-page/JourneyCourse"
 import PricingListContainer from "@/app/ui/tour-page/PricingListContainer"
+import PricingTable from "@/app/ui/tour-page/PricingTable"
 import { getJalaliMomentOf } from "@/app/utils"
+import { ACTIVE_DATE, LOCATION, PRINCING_GROUPPED, TOUR_PAGE_RESULT } from "@/app/utils/types"
 import { unstable_cache } from "next/cache"
 import Image from "next/image"
 import { Suspense } from "react"
@@ -30,9 +33,10 @@ export default async function Page({params, searchParams}: PageProps) {
     const {id, slug} = await params
     const href = `/tours/${id}/${slug}`;
     const queryDate = (await searchParams).date
-    const tour = await unstable_cache(() => getTourDetails(id), ['tour', id], { revalidate: 60, tags: ['tour']})()
+    const tour = await getTourDetails(id);
+    // const tour = await unstable_cache(() => getTourDetails(id), ['tour', id], { revalidate: 1, tags: ['tour']})()
     const links: BreadCrumbItem[] = [{href: '/tours', text: 'تور ها'}, {href: href, text: tour.title}];
-    const currentDate = queryDate ? tour.dates.find(x => x.id == Number(queryDate)) : tour.dates[0];
+    const currentDate: undefined|ACTIVE_DATE = queryDate ? tour.active_dates.find(x => x.id == Number(queryDate)) : tour.active_dates[0];
     const countries = [...new Set(tour.destinations.map(x => x.country_code))]
     if (! currentDate) {
         throw new Error()
@@ -41,6 +45,8 @@ export default async function Page({params, searchParams}: PageProps) {
     if (queryDate) {
         links.push({text: `${getJalaliMomentOf(currentDate.start_date).format('jD jMMMM jYYYY')}`})
     }
+
+    const pricingsGroupped = Object.groupBy(currentDate.pricings, ({package_id}) => package_id);
 
     return (
         <>
@@ -58,7 +64,7 @@ export default async function Page({params, searchParams}: PageProps) {
                 </div>
                 <div className="w-full flex flex-col lg:flex-row gap-3">
                     <aside className="overflow-hidden w-full lg:w-fit bg-white border border-black/10 shadow-md rounded-md p-3 h-fit">
-                        <DatesNav dates={tour.dates} currentDateId={currentDate.id}/>
+                        <DatesNav dates={tour.active_dates} currentDateId={currentDate.id}/>
                     </aside>
                     <section className="grow">
                         <h3 className="my-5 font-bold text-2xl flex flex-wrap items-center gap-3">
@@ -67,11 +73,31 @@ export default async function Page({params, searchParams}: PageProps) {
                             <span>از {currentDate.min_adult_price_display}</span>
                         </h3>
                         <div className="grid grid-cols-1 lg:grid-cols-2 gap-2 w-full">
-                            {currentDate.pricing_lists.map(pl => (
-                                <PricingListContainer key={pl.id} destinations={tour.destinations} pricingList={pl}/>
-                            ))}
+                            {Object.entries(pricingsGroupped).map(([package_id, pricings], i) => {
+                                const tourPackage = tour.packages.find(x => x.id === Number(package_id));
+                                if (!tourPackage) return (<div key={package_id}></div>);
+                                return tourPackage && (
+                                    <div key={package_id} className="p-4 bg-white border border-black/10 shadow-md rounded-lg">
+                                        <div className="mb-4 flex flex-col items-center gap-4">
+                                            <h4 className="text-2xl font-bold flex items-center gap-2"><i className="h-7 fi fi-rs-box-circle-check"></i> پکیج {tourPackage.title || (i + 1)}</h4>
+                                            <div className="flex flex-wrap gap-4 py-3">
+                                                {tourPackage.hotels.map(hotel => {
+                                                    const hotelDest = tour.destinations.find(x => x.pivot.location_id === hotel.location_id);
+                                                    if (! hotelDest) return (<div key={hotel.id}></div>)
+                                                    return (
+                                                        <HotelCard key={hotel.id} hotel={hotel} destination={hotelDest}/>
+                                                    )
+                                                })}
+                                            </div>
+                                        </div>
+                                        {pricings && (
+                                            <PricingTable pricings={Object.groupBy(pricings, x => x.room_type)}/>
+                                        )}
+                                    </div>
+                                )
+                            })}
                         </div>
-                        <section className="w-full p-3 mt-4">
+                        {/* <section className="w-full p-3 mt-4">
                             <h3 className="mb-5 font-bold text-2xl flex flex-wrap items-center gap-3">
                                 <span className="fi fi-rs-route"></span>
                                 <span>برنامه سفر</span>
@@ -79,7 +105,7 @@ export default async function Page({params, searchParams}: PageProps) {
                             <Suspense fallback={`loading ...`}>
                                 <JourneyCourse destinations={tour.destinations} tourId={tour.id} dateId={currentDate.id}/>
                             </Suspense>
-                        </section>
+                        </section> */}
                     </section>
                 </div>
             </main>
