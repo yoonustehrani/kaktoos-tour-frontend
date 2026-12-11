@@ -55,7 +55,13 @@ export default function Tours({tours}: Props)
             )}
             <div className={`w-full grid gap-4 ${gridMode === 'V' ? 'grid-cols-1 md:grid-cols-2 xl:grid-cols-4' : 'grid-cols-1'}`}>
                 {tours.length < 1 && (
-                    <p className="text-3xl font-bold">هیچ توری پیدا نشد.</p>
+                    <div className="flex items-center gap-3">
+                        <span className="relative flex size-4">
+                            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber-400 opacity-75"></span>
+                            <span className="relative inline-flex size-4 rounded-full bg-amber-500"></span>
+                        </span>
+                        <p className="text-3xl text-antiFlashWhite font-bold">هیچ توری پیدا نشد.</p>
+                    </div>
                 )}
                 {tours.map(tour => {
                     // let countries = [...new Set(tour.destinations.map(x => x.country_code))]
