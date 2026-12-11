@@ -79,7 +79,7 @@ export default function Nav() {
                     </>
                 </HasSubMenu>
                 <li>
-                    <Link className="under" href="/">تور داخلی</Link>
+                    <Link className="under" href="/tours/inbound">تور داخلی</Link>
                 </li>
                 <li>
                     <Link className="under" href="https://kaktoosseir.com/mag">مجله توریسم</Link>
