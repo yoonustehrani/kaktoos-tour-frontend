@@ -2,7 +2,7 @@
 .env.local
 .env.*.local
 /node_modules
-/.next
+# /.next
 /.git
 /.pnpm-store
 /.devcontainer
