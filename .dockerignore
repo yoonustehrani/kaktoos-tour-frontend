@@ -1,6 +1,5 @@
 .env
-node_modules
-.next
-.git
-.pnpm-store
-.devcontainer
+/node_modules
+/.git
+/.pnpm-store
+/.devcontainer
