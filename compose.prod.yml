@@ -1,0 +1,12 @@
+services:
+  frontend:
+    image: kaktoos-frontend:latest
+    volumes:
+      - .:/app
+      - ../backend/storage/app/public:/app/public/storage
+    working_dir: /app
+    extra_hosts:
+      - 'host.docker.internal:host-gateway'
+    networks:
+      - nginx_network
+    stop_grace_period: 3s
