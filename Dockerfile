@@ -41,14 +41,11 @@ RUN addgroup --system --gid 1001 nodejs \
     && adduser --system --uid 1001 nextjs
 
 # # Copy standalone output (includes server.js and traced node_modules)
-# --chown=nextjs:nodejs
-COPY --from=builder /app/.next/standalone /app
+COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone /app
 # Copy static assets (not bundled in standalone by default)
-# --chown=nextjs:nodejs
-COPY --from=builder /app/.next/static /app/.next/static
+COPY --from=builder --chown=nextjs:nodejs /app/.next/static /app/.next/static
 # Copy public assets
-# --chown=nextjs:nodejs
-COPY --from=builder /app/public /app/public
+COPY --from=builder --chown=nextjs:nodejs /app/public /app/public
 
 # USER nextjs
 EXPOSE 3000
