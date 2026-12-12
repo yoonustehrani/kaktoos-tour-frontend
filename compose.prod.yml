@@ -1,6 +1,6 @@
 services:
   frontend:
-    image: kaktoos-frontend:latest
+    image: yoonustehrani/kaktoos-frontend:latest
     volumes:
       - .:/app
       - ../backend/storage/app/public:/app/public/storage
