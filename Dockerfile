@@ -61,4 +61,5 @@ USER nextjs
 
 EXPOSE 3000
 
-CMD ["node", "server.js"]
+CMD ["sleep", "infinity"]
+# CMD ["node", "server.js"]
