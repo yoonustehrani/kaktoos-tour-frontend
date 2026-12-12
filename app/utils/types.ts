@@ -32,6 +32,7 @@ export type COUNTRY = {
     code: string
     name: string
     name_fa: string
+    gallery?: DBMedia[]
 }
 
 export type ErrorResponse = {
@@ -112,6 +113,8 @@ export type SEARCH_TOUR_ROUTE_SEARCH_PARAMS = {
     'countries[]'?: string[];
     nights?: number
     page?: string;
+    'destinations[]'?: string|number[];
+    'origins[]'?: string|number[];
 }
 
 export type SEARCH_TOUR_ROUTE_PROPS = {
@@ -172,9 +175,12 @@ export type DBFile = {
     directory: string;
     filename: string;
     thumbnail: string;
+    path: string;
+    thumbnail_path: string;
 }
 
 export type DBMedia = {
+    id: string|number;
     alt: string|null;
     title: string|null;
     file: DBFile

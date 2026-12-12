@@ -1,5 +1,5 @@
 import axios from "axios";
-import { Category, COUNTRY, JOURNEY_COURSE, MERE_DESTINATION, TOUR, TOUR_PAGE_RESULT, TOUR_SEARCH_API_RESPONSE, WITH_TOURS_COUNT } from "../utils/types";
+import { Category, COUNTRY, DBMedia, JOURNEY_COURSE, LOCATION, MERE_DESTINATION, TOUR, TOUR_PAGE_RESULT, TOUR_SEARCH_API_RESPONSE, WITH_TOURS_COUNT } from "../utils/types";
 
 class HttpApi {
     public client;
@@ -38,6 +38,35 @@ export async function getTour(id: string) {
         const response = await new HttpApi().client.get<TOUR>(`/tours/${id}`)
         return response.data
     } catch (error) {
+        throw error;
+    }
+}
+
+export async function getCountry(code: string) {
+    try {
+        const response = await new HttpApi().client.get<COUNTRY>(`/countries/${code}`)
+        return response.data
+    } catch (error) {
+        if (axios.isAxiosError(error) && error.response?.status === 404) {
+            return null;
+        }
+        throw error;
+    }
+}
+
+export async function getLocations(name: string) {
+    try {
+        const response = await new HttpApi().client.get<(
+            LOCATION & ({
+                gallery?: DBMedia[],
+                country: COUNTRY 
+            })
+        )>(`/locations/${name}`)
+        return response.data
+    } catch (error) {
+        if (axios.isAxiosError(error) && error.response?.status === 404) {
+            return null;
+        }
         throw error;
     }
 }

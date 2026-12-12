@@ -4,7 +4,7 @@ import PickDatesField from "./components/Fields/PickDatesField";
 import SelectDestinationsField from "./components/Fields/SelectDestinationsField";
 import SelectOriginField from "./components/Fields/SelectOriginField";
 
-export default function() {
+export default function SearchForm() {
     const {submitForm, setFieldValue} = useFormikContext()
     return (
         <div className="w-full md:w-max md:h-40 bg-gray-50 border border-black/5 shadow-md rounded-2xl z-20">
