@@ -28,7 +28,7 @@ COPY . .
 RUN pnpm build
 
 # ---------- Runner ----------
-FROM node:22-alpine AS runner
+FROM base AS runner
 WORKDIR /app
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
