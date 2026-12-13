@@ -1,3 +1,4 @@
+import { getStorageUrl } from "@/app/lib/storage";
 import { Dest, Hotel, HotelGradesTypesValues, HotelPackagePivot, LOCATION, RoomServiceTypesValues } from "@/app/utils/types";
 import { MapPin, Star, Utensils } from "lucide-react";
 import Image from "next/image";
@@ -47,7 +48,7 @@ const HotelCard: FunctionComponent<HotelCardProps> = ({ hotel, destination }) =>
             {/* Right: Thumbnail + Hotel Info */}
             <div className="flex items-center gap-3.5">
                 {hotel.cover_image && (
-                    <Image alt={hotel.cover_image.alt || ''} src={'/' + hotel.cover_image.file.path} width={80} height={64} className="h-16 w-20 shrink-0 rounded-lg object-cover shadow-2xs"/>
+                    <Image alt={hotel.cover_image.alt || ''} src={getStorageUrl(hotel.cover_image.file.path)} width={80} height={64} className="h-16 w-20 shrink-0 rounded-lg object-cover shadow-2xs"/>
                 )}
                 <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2">

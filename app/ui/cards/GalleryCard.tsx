@@ -1,3 +1,4 @@
+import { getStorageUrl } from "@/app/lib/storage";
 import { DBMedia } from "@/app/utils/types";
 import Image from "next/image";
 
@@ -15,7 +16,7 @@ export default function GalleryCard({media, index}: {media: DBMedia, index: numb
          <div className={`${baseClassNames} ${classArray[index]}`}>
             <Image
                 alt={media.alt || ''}
-                src={'/' + media.file.path}
+                src={getStorageUrl(media.file.path)}
                 className="w-full h-full object-cover"
                 height={400}
                 width={300}

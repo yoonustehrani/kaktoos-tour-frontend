@@ -20,6 +20,7 @@ import React from "react";
 import DatesNav from "@/app/ui/tour-page/DatesNav";
 import HotelCard from "@/app/ui/tour-page/HotelCard";
 import PricingTable from "@/app/ui/tour-page/PricingTable";
+import { getStorageUrl } from "@/app/lib/storage";
 
 export const dynamic = 'force-dynamic';
 
@@ -384,7 +385,7 @@ function Header({ tour, subtitle }: { tour: TOUR_PAGE_RESULT; subtitle: string }
 							{/* Primary Large Photo */}
 							<div className="group relative col-span-6 row-span-2 overflow-hidden rounded-2xl bg-slate-200 shadow-xs">
 								<Image
-									src={'/' + tour.gallery[0].file.path}
+									src={getStorageUrl(tour.gallery[0].file.path)}
 									alt={tour.gallery[0].alt || ''}
 									height={400}
 									width={300}
@@ -403,7 +404,7 @@ function Header({ tour, subtitle }: { tour: TOUR_PAGE_RESULT; subtitle: string }
 										<Image
 											height={400}
 											width={300}
-											src={'/' + media.file.path}
+											src={getStorageUrl(media.file.path)}
 											alt={media.alt || `تصویر ${index + 2}`}
 											className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
 										/>

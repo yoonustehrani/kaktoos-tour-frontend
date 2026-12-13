@@ -6,9 +6,11 @@ import InterActiveCalendar from "../calendars/InterActiveCalendar";
 import { useEffect, useRef, useState } from "react";
 import { getJalaliMomentOf, getJMoment } from "@/app/utils";
 import { getCalendarToursCount, getDateTours } from "@/app/utils/queries";
+import { getStorageUrl } from "@/app/lib/storage";
+import { TOUR, TOUR_PAGE_RESULT, TOUR_RESULT } from "@/app/utils/types";
 
 export default function ToursOnCalendarSection() {
-    const [tours, setTours] = useState<Tour[]>([])
+    const [tours, setTours] = useState<TOUR_PAGE_RESULT[]>([])
     const [toursCount, setToursCount] = useState<{[key:string]: string|number}|undefined>(undefined)
     const [selectedDate, setSelectedDate] = useState<string>()
     const toursListRef = useRef<HTMLDivElement>(null)
@@ -71,7 +73,7 @@ export default function ToursOnCalendarSection() {
                                             <Image
                                                 className="w-full h-full object-cover"
                                                 alt={t.cover_image.alt || ''}
-                                                src={'/' + t.cover_image.file.directory + '/' + t.cover_image.file.filename}
+                                                src={getStorageUrl(t.cover_image.file.path)}
                                                 height={300}
                                                 width={300}
                                             />

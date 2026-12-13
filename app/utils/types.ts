@@ -79,6 +79,7 @@ export type TOUR = {
     number_of_nights: number;
     created_at: string;
     updated_at: string;
+    cover_image?: DBMedia
 }
 
 export interface TOUR_RESULT extends TOUR {
