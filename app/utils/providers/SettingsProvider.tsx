@@ -1,7 +1,7 @@
 'use client';
 
 import { createContext, useContext } from 'react';
-import type { SiteSettings } from '@/lib/settings';
+import type { SiteSettings } from '@/app/lib/settings';
 
 const SettingsContext = createContext<SiteSettings | null>(null);
 
@@ -20,7 +20,7 @@ export function SettingsProvider({
 }
 
 export function useSettings(): SiteSettings {
-  const ctx = useContext<SiteSettings>(SettingsContext);
+  const ctx = useContext<SiteSettings|null>(SettingsContext);
   if (!ctx) {
     throw new Error('useSettings must be used inside SettingsProvider');
   }
