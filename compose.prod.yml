@@ -1,12 +1,16 @@
 services:
   frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
     image: yoonustehrani/kaktoos-frontend:latest
+    restart: unless-stopped
     volumes:
-      - .:/app
-      - ../backend/storage/app/public:/app/public/storage
-    working_dir: /app
+      - ../backend/storage/app/public:/app/public/storage:ro
     extra_hosts:
       - 'host.docker.internal:host-gateway'
     networks:
       - nginx_network
     stop_grace_period: 3s
+    expose:
+      - "3000"
