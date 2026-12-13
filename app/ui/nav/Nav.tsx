@@ -29,7 +29,7 @@ export default function Nav() {
                 <HasSubMenu title="تور خارجی" menuItems={[
                     {title: 'کشورها', name: 'countries', iconClass: 'fi fi-rs-flag text-emerald-800 bg-emerald-800/40' },
                     {title: 'دسته بندی ها', name: 'categories', iconClass: 'fi fi-rs-category text-orange-600 bg-orange-600/40' },
-                    {title: 'همه تورهای خارجی', href: '/tours'}
+                    {title: 'همه تورهای خارجی', href: '/tours/outbound'}
                 ]}>
                     <>
                         <SubMenuList name='countries'>

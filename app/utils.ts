@@ -70,5 +70,5 @@ export function getJalaliMomentOf(date: string)
 }
 
 export function getTourHref(tour: TOUR_RESULT) {
-    return `/tours/${tour.id}/${tour.slug}`
+    return `/tours/${tour.slug}`
 }

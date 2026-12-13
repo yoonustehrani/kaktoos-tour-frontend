@@ -33,9 +33,9 @@ export async function getTours(params: TOUR_SEARCH_PARAMS) {
     }
 }
 
-export async function getTour(id: string) {
+export async function getTour(slug: string) {
     try {
-        const response = await new HttpApi().client.get<TOUR>(`/tours/${id}`)
+        const response = await new HttpApi().client.get<TOUR>(`/tours/${slug}`)
         return response.data
     } catch (error) {
         throw error;
@@ -72,9 +72,9 @@ export async function getLocations(name: string) {
 }
 
 
-export async function getTourDetails(id: string) {
+export async function getTourDetails(slug: string) {
     try {
-        const response = await new HttpApi().client.get<TOUR_PAGE_RESULT>(`/tours/${id}/details`)
+        const response = await new HttpApi().client.get<TOUR_PAGE_RESULT>(`/tours/${slug}/details`)
         return response.data
     } catch (error) {
         throw error;
