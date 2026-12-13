@@ -54,6 +54,7 @@ export async function getSiteSettings(): Promise<SiteSettings> {
 
 	try {
 		const res = await fetch(`${baseUrl}/settings`, {
+			signal: AbortSignal.timeout(3000),
 			// next: { tags: ['site-settings2'], revalidate: 60 },
 		});
 
