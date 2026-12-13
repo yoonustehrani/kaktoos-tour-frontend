@@ -12,9 +12,9 @@ out
 .gitignore
 
 # Environment files
-.env
-.env.*
-!.env.example
+# .env
+# .env.*
+# !.env.example
 
 # Logs
 npm-debug.log*
