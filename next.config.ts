@@ -1,5 +1,8 @@
 import type { NextConfig } from "next";
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://bgdb.ir";
+const hostname = new URL(siteUrl).hostname;
+
 const nextConfig: NextConfig = {
   // output: "standalone",
   /* config options here */
@@ -10,23 +13,14 @@ const nextConfig: NextConfig = {
     ignoreBuildErrors: true
   },
   images: {
-    // remotePatterns: [
-    //   {
-    //     protocol: 'http',
-    //     hostname: 'localhost',
-    //     port: '8000',
-    //     pathname: '/storage/**',
-    //     search: '',
-    //   },
-    //   {
-    //     protocol: 'http',
-    //     hostname: 'host.docker.internal',
-    //     port: '8000',
-    //     pathname: '/storage/**',
-    //     search: '',
-    //   },
-    // ],
-  }
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname,
+        pathname: "/storage/**",
+      },
+    ],
+  },
 };
 
 export default nextConfig;
