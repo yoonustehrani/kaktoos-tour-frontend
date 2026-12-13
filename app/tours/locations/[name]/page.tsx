@@ -15,6 +15,8 @@ type PageProps = {
     }>
 }
 
+export const dynamic = 'force-dynamic';
+
 export default async function LocationToursPage(props: PageProps) {
     const searchParams = await props.searchParams;
     const {name} = await props.params;

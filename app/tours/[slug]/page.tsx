@@ -21,6 +21,8 @@ import DatesNav from "@/app/ui/tour-page/DatesNav";
 import HotelCard from "@/app/ui/tour-page/HotelCard";
 import PricingTable from "@/app/ui/tour-page/PricingTable";
 
+export const dynamic = 'force-dynamic';
+
 // --- Types ---
 interface HotelItem {
 	id: string;
