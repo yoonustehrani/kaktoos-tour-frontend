@@ -513,7 +513,7 @@ export default async function TourDetailPage({ params, searchParams }: PageProps
 							</div>
 						</div>
 						{/* Package Cards Stack */}
-						<div className="space-y-5 grid grid-cols-1 xl:grid-cols-2">
+						<div className="gap-5 grid grid-cols-1 xl:grid-cols-2">
 							{Object.entries(pricingsGroupped).map(([package_id, pricings], i) => {
 								const tourPackage = tour.packages.find(x => x.id === Number(package_id));
 								if (!tourPackage) return (<div key={package_id}></div>);
