@@ -18,24 +18,26 @@ ENV NEXT_TELEMETRY_DISABLED=1
 ENV NODE_OPTIONS="--max-old-space-size=2048"
 RUN pnpm run build
 
-FROM base AS runner
-WORKDIR /app
+CMD ["sleep", "infinity"]
 
-ENV NODE_ENV=production
-ENV NEXT_TELEMETRY_DISABLED=1
+# FROM base AS runner
+# WORKDIR /app
 
-RUN addgroup --system --gid 1001 nodejs \
- && adduser --system --uid 1001 nextjs
+# ENV NODE_ENV=production
+# ENV NEXT_TELEMETRY_DISABLED=1
 
-COPY --from=builder /app/public ./public
-RUN mkdir -p .next && chown -R nextjs:nodejs .next
+# RUN addgroup --system --gid 1001 nodejs \
+#  && adduser --system --uid 1001 nextjs
 
-COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
-COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
+# COPY --from=builder /app/public ./public
+# RUN mkdir -p .next && chown -R nextjs:nodejs .next
 
-USER nextjs
-EXPOSE 3000
-ENV PORT=3000
-ENV HOSTNAME="0.0.0.0"
+# COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
+# COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
 
-CMD ["node", "server.js"]
+# USER nextjs
+# EXPOSE 3000
+# ENV PORT=3000
+# ENV HOSTNAME="0.0.0.0"
+
+# CMD ["node", "server.js"]
