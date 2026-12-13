@@ -307,11 +307,17 @@ type PageProps = {
 }
 
 export async function generateMetadata({ params }: PageProps) {
-	const { slug } = await params
-	const tour = await unstable_cache(() => getTour(slug), ['tour', slug], { revalidate: 60, tags: ['tour'] })()
-	return {
-		title: tour.title,
-	}
+  const { slug } = await params;
+  try {
+    const tour = await unstable_cache(
+      () => getTour(slug),
+      ['tour', slug],
+      { revalidate: 60, tags: ['tour'] }
+    )();
+    return { title: tour?.title ?? 'تور' };
+  } catch {
+    return { title: 'تور' };
+  }
 }
 
 
