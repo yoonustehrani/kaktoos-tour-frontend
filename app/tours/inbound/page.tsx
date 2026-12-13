@@ -1,16 +1,23 @@
 import BreadCrumbs from "@/app/ui/nav/BreadCrumbs";
-import { SEARCH_TOUR_ROUTE_PROPS } from "@/app/utils/types";
+import { SEARCH_TOUR_ROUTE_SEARCH_PARAMS } from "@/app/utils/types";
 // import { Suspense } from "react";
 import SearchArea from "@/app/ui/search/SearchArea";
 import NewTourSearchForm from "@/app/ui/forms/NewTourSearchForm/NewTourSearchForm";
 import Image from "next/image";
 
-export default async function InboundToursPage(props: SEARCH_TOUR_ROUTE_PROPS) {
+type PageProps = {
+    searchParams: Promise<SEARCH_TOUR_ROUTE_SEARCH_PARAMS>,
+}
+
+export default async function InboundToursPage(props: PageProps) {
     const searchParams = await props.searchParams;
+
+    searchParams["countries[]"] = ['IR'];
+
     return (
         <main className="bg-antiFlashWhite flex flex-wrap gap-x-8 gap-y-8 py-12 pt-4 px-0 w-full">
             <section className="px-6 md:px-8 w-full">
-                <BreadCrumbs links={[{href: '/tours', text: 'تور ها'}, {href: '/tours/inbound', text: 'تورهای داخلی'}]}/>
+                <BreadCrumbs links={[{href: '/tours', text: 'تور ها'}, {text: 'تورهای داخلی'}]}/>
                 <div className="px-6 mt-6">
                     <h1 className="text-4xl font-black md:text-7xl">تورهای داخلی</h1>
                     <p className="mt-5 text-lg md:text-xl leading-8 text-gray-600">

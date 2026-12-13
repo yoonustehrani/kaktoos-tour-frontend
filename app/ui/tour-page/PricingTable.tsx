@@ -1,41 +1,34 @@
 import { CurrencyType, PricingRoomType } from "@/app/lib/enums"
-import { PRINCING_GROUPPED } from "@/app/utils/types"
+import { PRICING_GROUPPED } from "@/app/utils/types"
 
 interface Props {
-    pricings: PRINCING_GROUPPED
+    pricings: PRICING_GROUPPED
 }
 
-const PricingRoomTypes = PricingRoomType().cases
+// const PricingRoomTypes = PricingRoomType().cases
 
 export default function PricingTable({
     pricings
 }: Props) {
     return (
-        <table className="table-auto w-full text-center rounded-md overflow-hidden shadow-md">
-            <thead className="text-xs font-semibold bg-zinc-400">
-                <tr>
-                    <th className="p-2">نوع اتاق</th>
-                    {(Object.keys(pricings) as unknown as Array<keyof typeof PricingRoomTypes>).map((rt) => (
-                        <th key={rt}>{PricingRoomType().getValue(rt)}</th>
-                    ))}
-                </tr>
-            </thead>
-            <tbody>
-                <tr className="bg-zinc-300">
-                    <th className="p-2 text-sm bg-zinc-400">نرخ</th>
-                    {(Object.entries(pricings)).map(([key, prices]) => (
-                        <td key={key} className="p-2">
-                            <p className="flex justify-center flex-wrap gap-1">
-                                {prices.map((p, pIndex) => (
-                                    <span key={pIndex}>{p.price.toLocaleString('fa')} {CurrencyType().getValue(p.currency)}
-                                    {(prices.length - 1) !== pIndex && ` +`}
-                                    </span>
-                                ))}
-                            </p>
-                        </td>
-                    ))}
-                </tr>
-            </tbody>
-        </table>
+        <>
+            {Object.entries(pricings).map(([roomtype, prices]) => (
+                <div
+                    key={roomtype}
+                    className="rounded-lg border border-slate-200/70 bg-white px-2.5 py-2 text-center"
+                >
+                    <div className="text-[11px] font-medium text-slate-500">
+                        {PricingRoomType().getValue(roomtype)}
+                    </div>
+                    <div className="mt-1 text-xs font-black text-slate-900 sm:text-sm">
+                        {prices.map((p, pIndex) => (
+                            <span key={pIndex}>{p.price.toLocaleString('fa')} {CurrencyType().getValue(p.currency)}
+                            {(prices.length - 1) !== pIndex && ` +`}
+                            </span>
+                        ))}
+                    </div>
+                </div>
+            ))}
+        </>
     )
 }

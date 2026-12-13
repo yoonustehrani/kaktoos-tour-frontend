@@ -5,8 +5,9 @@ import { useState } from "react";
 
 type Data = {
     title: string
-    tours_count: number,
+    tours_count: number
     image: string
+    url: string
 }
 
 function ExpandableCard({active, handleClick, data}: {active: boolean, handleClick: () => any, data: Data}) {
@@ -25,7 +26,7 @@ function ExpandableCard({active, handleClick, data}: {active: boolean, handleCli
                         <p>{data.tours_count} مورد تور</p>
                     </div>
                     {active && (
-                        <Link className={`flex absolute left-0 z-10 gap-1 items-center duration-500 delay-1000 ease-in-out opacity-100 w-fit border rounded-full py-1 px-2 text-xl bg-black/50`} href={`/tours/${data.image}`}>
+                        <Link className={`flex absolute left-0 z-10 gap-1 items-center duration-500 delay-1000 ease-in-out opacity-100 w-fit border rounded-full py-1 px-2 text-xl bg-black/50`} href={data.url}>
                             <span>مشاهده تورها</span>
                             <i className="inline-block fi fi-rs-arrow-left h-5"></i>
                         </Link>
@@ -41,22 +42,26 @@ const cards = [
     {
         title: 'دبی',
         tours_count: 12,
-        image: 'dubai'
+        image: 'dubai',
+        url: '/tours/destinations/دبی'
     },
     {
         title: 'سوییس',
         tours_count: 2,
-        image: 'switzerland'
+        image: 'switzerland',
+        url: '/tours/countries/CH'
     },
     {
         title: 'استرالیا',
         tours_count: 1,
-        image: 'australia'
+        image: 'australia',
+        url: '/tours/countries/AU'
     },
     {
         title: 'مصر',
         tours_count: 6,
-        image: 'egypt'
+        image: 'egypt',
+        url: '/tours/countries/EG'
     },
 ]
 

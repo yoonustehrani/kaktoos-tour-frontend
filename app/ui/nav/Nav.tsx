@@ -29,29 +29,29 @@ export default function Nav() {
                 <HasSubMenu title="تور خارجی" menuItems={[
                     {title: 'کشورها', name: 'countries', iconClass: 'fi fi-rs-flag text-emerald-800 bg-emerald-800/40' },
                     {title: 'دسته بندی ها', name: 'categories', iconClass: 'fi fi-rs-category text-orange-600 bg-orange-600/40' },
-                    {title: 'همه تورهای خارجی', href: '/tours'}
+                    {title: 'همه تورهای خارجی', href: '/tours/outbound'}
                 ]}>
                     <>
                         <SubMenuList name='countries'>
                             <li className="flex items-center">
                                 <Image className="rounded-md size-8" alt="" src={`/flags/1x1/de.svg`} height={40} width={40} />
-                                <Link href={`/tours?countries[]=DE`}>تور آلمان</Link>
+                                <Link href={`/tours/countries/DE`}>تور آلمان</Link>
                             </li>
                             <li className="flex items-center">
                                 <Image className="rounded-md size-8" alt="" src={`/flags/1x1/it.svg`} height={40} width={40} />
-                                <Link href={`/tours?countries[]=IT`}>تور ایتالیا</Link>
+                                <Link href={`/tours/countries/IT`}>تور ایتالیا</Link>
                             </li>
                             <li className="flex items-center">
                                 <Image className="rounded-md size-8" alt="" src={`/flags/1x1/fr.svg`} height={40} width={40} />
-                                <Link href={`/tours?countries[]=FR`}>تور فرانسه</Link>
+                                <Link href={`/tours/countries/FR`}>تور فرانسه</Link>
                             </li>
                             <li className="flex items-center">
                                 <Image className="rounded-md size-8" alt="" src={`/flags/1x1/tr.svg`} height={40} width={40} />
-                                <Link href={`/tours?countries[]=TR`}>تور ترکیه</Link>
+                                <Link href={`/tours/countries/TR`}>تور ترکیه</Link>
                             </li>
                             <li className="flex items-center">
                                 <Image className="rounded-md size-8" alt="" src={`/flags/1x1/th.svg`} height={40} width={40} />
-                                <Link href={`/tours?countries[]=TH`}>تور تایلند</Link>
+                                <Link href={`/tours/countries/TH`}>تور تایلند</Link>
                             </li>
                         </SubMenuList>
                         <SubMenuList name='categories'>

@@ -32,6 +32,7 @@ export type COUNTRY = {
     code: string
     name: string
     name_fa: string
+    gallery?: DBMedia[]
 }
 
 export type ErrorResponse = {
@@ -70,13 +71,14 @@ export interface PAGINATED_RESULTS<DATA_TYPE> {
 }
 
 export type TOUR = {
-    id: string
-    title: string
-    slug: string
-    active: boolean
-    number_of_nights: number
-    created_at: string
-    updated_at: string
+    id: string;
+    title: string;
+    slug: string;
+    active: boolean;
+    type: keyof typeof TourTypesValues;
+    number_of_nights: number;
+    created_at: string;
+    updated_at: string;
 }
 
 export interface TOUR_RESULT extends TOUR {
@@ -112,6 +114,8 @@ export type SEARCH_TOUR_ROUTE_SEARCH_PARAMS = {
     'countries[]'?: string[];
     nights?: number
     page?: string;
+    'destinations[]'?: string|number[];
+    'origins[]'?: string|number[];
 }
 
 export type SEARCH_TOUR_ROUTE_PROPS = {
@@ -145,36 +149,43 @@ export type Hotel = {
     name: string,
     name_fa: string,
     featured_image_url: null|string,
-    grade: string
+    grade: keyof typeof HotelGradesTypesValues,
+    cover_image: DBMedia|null
 }
 
 export type HotelPackagePivot = {
-    room_service_type: string;
-    number_of_nights: number;
-    order: number;
-    // service: string,
-    // room_style: string,
-    // details: null|string
+    pivot: {
+        room_service_type: keyof typeof RoomServiceTypesValues;
+        number_of_nights: number;
+        order: number;
+        // service: string,
+        // room_style: string,
+        // details: null|string
+    }
 }
 
 export type PRICING = {
     package_id: number
     price: number
-    currency: string
+    currency: keyof typeof CurrencyTypeValues
     room_type: number
 }
 
-export type PRINCING_GROUPPED = {
-    [key: string]: PRICING[]
-}
+export type PRICING_GROUPPED = Record<
+    keyof typeof PricingRoomTypeValues,
+    PRICING[]
+>
 
 export type DBFile = {
     directory: string;
     filename: string;
     thumbnail: string;
+    path: string;
+    thumbnail_path: string;
 }
 
 export type DBMedia = {
+    id: string|number;
     alt: string|null;
     title: string|null;
     file: DBFile
@@ -238,6 +249,7 @@ export interface TOUR_PAGE_RESULT extends TOUR {
     packages: (TOUR_PACKAGE & {
         hotels: (Hotel & HotelPackagePivot)[]
     })[],
+    gallery: DBMedia[]
     destinations: Dest[]
 }
 
@@ -269,3 +281,48 @@ export type Dest = (LOCATION & {
         location_id: number
     }
 })
+
+export const TourTypesValues = {
+  I: "داخلی",
+  O: "خارجی",
+} as const;
+
+export const RoomServiceTypesValues = {
+    'BNB': 'فقط صبحانه',
+    'HFB': 'صبحانه و یک وعده دیگر',
+    'FBD': 'هر سه وعده',
+    'ALL': 'آل اینکلوسیو',
+    'UAL': 'یوآل',
+} as const
+
+export const HotelGradesTypesValues = {
+    '1S': 1,
+    '2S': 2,
+    '3S': 3,
+    '4S': 4,
+    '5S': 5,
+    'MO': 'متل',
+    'HA': 'هتل آپارتمان',
+    'TG': 'اقامتگاه سنتی',
+    'EL': 'اقامتگاه بومگردی',
+    'CR': 'کشتی کروز'
+} as const;
+
+export const PricingRoomTypeValues = {
+    '1B': 'یک تخته', // 'Single',
+    '2B': 'دو تخته', // 'Double',
+    '3': 'کودک با تخت', // 'ChildWithBed',
+    '4': 'کودک بدون تخت', // 'ChildWithoutBed',
+    '5': 'نوزاد', // 'Infant',
+    '6': 'پنت هاوس', // 'Penthouse',
+    '7': 'پرزیدنت', // 'President',
+    '8': 'سه تخته', // 'Triple',
+    '9': 'چهار تخته', // 'Quadruple',
+} as const
+
+export const CurrencyTypeValues = {
+    'USD': 'دلار',
+    'EUR': 'یورو',
+    'IRT': 'تومان',
+    'IRR': 'ریال'
+} as const
